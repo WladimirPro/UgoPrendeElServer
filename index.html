@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Prende el server</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      height: 100vh;
+      background:
+        radial-gradient(circle at top, #222 0%, #000 55%),
+        radial-gradient(circle at bottom, #111 0%, #000 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #fff;
+      overflow: hidden;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .container {
+      animation: entrada 1.8s ease-out forwards;
+      opacity: 0;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 7vw, 5.2rem);
+      font-weight: 900;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      text-shadow:
+        0 0 12px rgba(255,255,255,0.25),
+        0 0 40px rgba(255,255,255,0.12);
+      line-height: 1.1;
+    }
+
+    .sub {
+      margin-top: 1rem;
+      font-size: clamp(0.95rem, 2.2vw, 1.25rem);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      opacity: 0.65;
+      animation: parpadeo 2.6s ease-in-out infinite;
+    }
+
+    /* halo suave atrás del texto */
+    .halo {
+      position: absolute;
+      width: 70vmin;
+      height: 70vmin;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.10), rgba(255,255,255,0) 60%);
+      filter: blur(6px);
+      animation: respirar 3.6s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    @keyframes entrada {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes parpadeo {
+      0%, 100% { opacity: 0.35; }
+      50%      { opacity: 0.75; }
+    }
+
+    @keyframes respirar {
+      0%, 100% { transform: scale(0.98); opacity: 0.65; }
+      50%      { transform: scale(1.05); opacity: 1; }
+    }
+
+    /* grano sutil */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 3;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="halo"></div>
+
+  <div class="container">
+    <h1>ugo prende el server wn</h1>
+    <div class="sub">no te hagai el larry</div>
+  </div>
+</body>
+</html>
